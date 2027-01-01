@@ -1,0 +1,338 @@
+/* =========================================================
+   Stage | Tech Ops Team + Drama Room  -  Q-SYS UCI style for TSC-50-G3
+   Display: 1280 x 720, landscape
+   Every button gets class "btn" plus one role class.
+   ========================================================= */
+
+/* Uncomment if Roboto is not on the device; put the .ttf in fonts/ next to this file
+@font-face { font-family: "Roboto"; src: url(fonts/Roboto-Regular.ttf); }
+*/
+
+:root {
+  --bg-top:        #151A24;
+  --bg-bottom:     #0B0E14;
+  --panel:         #171D29;
+  --panel-border:  #2C364A;
+  --btn:           #252E40;
+  --btn-border:    #3A465C;
+  --btn-press:     #3B4A66;
+  --text:          #EEF2F8;
+  --text-dim:      #9AA6BA;
+  --on:            #2ECC71;
+  --on-light:      #6FE3A0;
+  --on-text:       #06210F;
+  --accent:        #2A62D9;
+  --accent-light:  #4C8DFF;
+  --danger:        #D92D3A;
+  --danger-light:  #F0606B;
+  --warn:          #F5A623;
+  --warn-border:   #FFD27A;
+  --warn-text:     #2B1A00;
+  --slot-off:      #2C364A;
+}
+
+/* ---------- Page ---------- */
+page {
+  background-color: var(--bg-bottom);
+  background-image: linear-gradient(var(--bg-top), var(--bg-bottom));
+}
+
+/* ---------- Text / graphics (assign these classes to textblocks and groupboxes) ---------- */
+.title {
+  color: var(--text);
+  font-family: Roboto;
+  font-size: 34px;
+  -qsc-font-style: Bold;
+  text-align: center;
+}
+.rule { background-color: var(--panel-border); }
+
+.channel-label {
+  color: var(--text);
+  font-family: Roboto;
+  font-size: 28px;
+  text-align: center;
+}
+.panel {
+  background-color: var(--panel);
+  border: 2px var(--panel-border);
+  border-radius: 16px;
+}
+.panel-title {
+  color: var(--text-dim);
+  font-family: Roboto;
+  font-size: 22px;
+  -qsc-font-style: Bold;
+  text-transform: uppercase;
+  text-align: left;
+}
+.col-label {
+  color: var(--text-dim);
+  font-family: Roboto;
+  font-size: 24px;
+  text-align: center;
+}
+.caption {
+  color: var(--text-dim);
+  font-family: Roboto;
+  font-size: 22px;
+  -qsc-font-style: Italic;
+  text-align: center;
+}
+
+/* ---------- Warning banner ----------
+   Assign to a textblock, e.g. text: "WARNING: Routing may not work as expected"
+   Amber fill + dark text + the word WARNING in the text itself,
+   so the meaning does not rely on colour alone. */
+.warning {
+  background-color: var(--warn);
+  border: 2px var(--warn-border);
+  border-radius: 12px;
+  color: var(--warn-text);
+  font-family: Roboto;
+  font-size: 24px;
+  -qsc-font-style: Bold;
+  text-align: center;
+  vertical-align: middle;
+  padding: 6px;
+}
+
+/* ---------- Buttons: base ---------- */
+.btn {
+  background-color: var(--btn);
+  border: 2px var(--btn-border);
+  border-radius: 14px;
+  color: var(--text);
+  font-family: Roboto;
+  font-size: 26px;
+  -qsc-font-style: Bold;
+  text-align: center;
+  vertical-align: middle;
+}
+.btn:pressed {
+  background-color: var(--btn-press);
+  border: 2px var(--accent-light);
+}
+/* Default "selected" look = green (routing, source, power ON) */
+.btn:value(1) {
+  background-color: var(--on);
+  border: 2px var(--on-light);
+  color: var(--on-text);
+}
+.btn:value(1):pressed { background-color: var(--on-light); }
+
+/* ---------- Mode buttons (CONSOLE / STANDALONE) ---------- */
+.mode { font-size: 34px; }
+.mode:value(1) {
+  background-color: var(--accent);
+  border: 2px var(--accent-light);
+  color: #FFFFFF;
+}
+.mode:value(1):pressed { background-color: var(--accent-light); }
+
+/* ---------- Mute + Power OFF: red when active ---------- */
+.mute, .power-off { font-size: 26px; }
+.mute:value(1), .power-off:value(1) {
+  background-color: var(--danger);
+  border: 2px var(--danger-light);
+  color: #FFFFFF;
+}
+.mute:value(1):pressed, .power-off:value(1):pressed {
+  background-color: var(--danger-light);
+}
+/* Optional: swap the legend when muted. Test on your Designer version before relying on it.
+.mute:value(1) { content: "MUTED"; }
+*/
+
+/* ---------- Routing / source / power labels ---------- */
+.route  { font-size: 22px; }   /* "Drama RM" wraps to two lines, like the original */
+.source { font-size: 24px; }
+.power-on  { font-size: 30px; }
+.power-off { font-size: 30px; }
+
+/* ---------- Screen up/down (momentary) ---------- */
+.screen {
+  font-size: 24px;
+  -qsc-icon-font: material;
+  -qsc-icon-color: #FFFFFF;
+  -qsc-icon-align: left;
+}
+.screen-up   { -qsc-icon: "arrow_upward"; }
+.screen-down { -qsc-icon: "arrow_downward"; }
+.screen:pressed {
+  background-color: var(--accent);
+  border: 2px var(--accent-light);
+}
+
+/* ---------- Navigation buttons ----------
+   Use "btn nav" on every page-navigation button.
+   On each page, add "nav-active" to the button that points at THAT page,
+   e.g. on the Stage page:  Stage = "btn nav nav-active",  Drama Room = "btn nav".
+   Add "nav-back" or "nav-home" for an icon. */
+.nav {
+  background-color: var(--panel);
+  border: 2px var(--btn-border);
+  border-radius: 12px;
+  color: var(--text-dim);
+  font-size: 24px;
+  -qsc-font-style: Bold;
+  text-transform: uppercase;
+}
+.nav:pressed {
+  background-color: var(--btn-press);
+  border: 2px var(--accent-light);
+  color: var(--text);
+}
+/* Current page. :value(1) is included in case your nav buttons report an On state. */
+.nav-active, .nav:value(1) {
+  background-color: var(--accent);
+  border: 2px var(--accent-light);
+  color: #FFFFFF;
+}
+.nav-active:pressed, .nav:value(1):pressed {
+  background-color: var(--accent-light);
+  border: 2px var(--accent-light);
+  color: #FFFFFF;
+}
+.nav-back, .nav-home {
+  -qsc-icon-font: material;
+  -qsc-icon-color: #FFFFFF;
+  -qsc-icon-align: left;
+}
+.nav-back { -qsc-icon: "arrow_back"; }
+.nav-home { -qsc-icon: "home"; }
+
+/* ---------- Faders ---------- */
+fader {
+  -qsc-render-style: layer;
+  background-color: transparent;
+  border: 0px transparent;
+  -qsc-fader-slot-class: fader-slot;
+  -qsc-fader-slot-width: 16px;
+  -qsc-fader-cap-class: fader-cap;
+  -qsc-fader-cap-width: 96vw;     /* nearly full channel width = big grab area */
+  -qsc-fader-cap-height: 66vw;    /* ~90 px tall on a 136 px wide fader */
+}
+fader:value(1) { -qsc-fader-slot-class: fader-slot-on; }
+fader:pressed  { -qsc-fader-cap-class: fader-cap-press; }
+
+/* For faders narrowed to make room for a meter (112 px wide).
+   Keeps the cap about 90 px tall. Add as an extra class on those faders. */
+.fader-narrow { -qsc-fader-cap-height: 80vw; }
+
+.fader-slot {
+  background-color: var(--slot-off);
+  border-radius: 8px;
+}
+.fader-slot-on {
+  background-color: var(--accent-light);
+  border-radius: 8px;
+}
+.fader-cap {
+  background-image: linear-gradient(180deg, #F4F6FA, #C9D0DC 47%, #4A5366 47%, #4A5366 53%, #C9D0DC 53%, #AEB6C4);
+  border: 1px #0B0E14;
+  border-radius: 12px;
+}
+.fader-cap-press {
+  background-image: linear-gradient(180deg, #FFFFFF, #DCE8FF 47%, #2A62D9 47%, #2A62D9 53%, #DCE8FF 53%, #BBD0FF);
+  border: 1px var(--accent-light);
+  border-radius: 12px;
+}
+
+/* ---------- Audio meters ----------
+   EVERY meter needs exactly ONE of these classes in CSS Class Name:
+     meter-v   = vertical,   fills bottom -> top   (layer style, suggested 16 px wide)
+     meter-hf  = horizontal, fills left -> right   (filmstrip style, suggested 240 x 24 px)
+   The base "meter" rule deliberately does NOT choose an indicator class.
+
+   Zone stops are percentages of the meter's range in Designer.
+   Assumed range: -60 dB (min) to 0 dB (max):
+     green  : up to -18 dB  (70%)
+     amber  : -18 to -6 dB  (90%)
+     red    : above -6 dB
+   For another range: stop% = (dB - min) / (max - min) * 100. */
+meter {
+  -qsc-render-style: layer;
+  background-color: #0B0E14;
+  border: 1px var(--panel-border);
+  border-radius: 6px;
+  padding: 3px;
+  -qsc-meter-indicator-width: 100vw;
+  -qsc-meter-indicator-height: 100vh;
+}
+
+/* Vertical */
+.meter-v {
+  -qsc-meter-indicator-class: meter-bar-v;
+}
+.meter-bar-v {
+  background-image: linear-gradient(to top, #1E4A31, #1E4A31 70%, #5A4A18 70%, #5A4A18 90%, #5C1F25 90%, #5C1F25);
+  border-radius: 3px;
+}
+.meter-bar-v:value(1) {
+  background-image: linear-gradient(to top, #2ECC71, #2ECC71 70%, #F5A623 70%, #F5A623 90%, #D92D3A 90%, #D92D3A);
+}
+
+/* dB tick labels under a horizontal meter (small textblocks) */
+.meter-scale {
+  background-color: transparent;
+  border: 0px transparent;
+  margin: 0px;
+  color: #9AA6BA;
+  font-family: Roboto;
+  font-size: 20px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* Horizontal meter, FILMSTRIP render (left -> right), 40 frames = 1.5 dB per step.
+   Class: "meter-hf"   Suggested size: 240 x 24 px.
+   Each frame is a complete left-to-right gradient: lit zone colours up to the level,
+   dim zone colours after it. Zone edges (-18 dB, -6 dB) double as scale marks. */
+.meter-hf {
+  -qsc-render-style: filmstrip;
+  background-color: #0B0E14;
+  border: 3px #0B0E14;
+  border-radius: 6px;
+  background-image: linear-gradient(to right, #1E4A31 0%, #1E4A31 70%, #5A4A18 70%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%);
+}
+.meter-hf:value(0.025) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 2.5%, #1E4A31 2.5%, #1E4A31 70%, #5A4A18 70%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.05) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 5%, #1E4A31 5%, #1E4A31 70%, #5A4A18 70%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.075) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 7.5%, #1E4A31 7.5%, #1E4A31 70%, #5A4A18 70%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.1) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 10%, #1E4A31 10%, #1E4A31 70%, #5A4A18 70%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.125) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 12.5%, #1E4A31 12.5%, #1E4A31 70%, #5A4A18 70%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.15) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 15%, #1E4A31 15%, #1E4A31 70%, #5A4A18 70%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.175) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 17.5%, #1E4A31 17.5%, #1E4A31 70%, #5A4A18 70%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.2) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 20%, #1E4A31 20%, #1E4A31 70%, #5A4A18 70%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.225) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 22.5%, #1E4A31 22.5%, #1E4A31 70%, #5A4A18 70%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.25) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 25%, #1E4A31 25%, #1E4A31 70%, #5A4A18 70%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.275) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 27.5%, #1E4A31 27.5%, #1E4A31 70%, #5A4A18 70%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.3) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 30%, #1E4A31 30%, #1E4A31 70%, #5A4A18 70%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.325) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 32.5%, #1E4A31 32.5%, #1E4A31 70%, #5A4A18 70%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.35) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 35%, #1E4A31 35%, #1E4A31 70%, #5A4A18 70%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.375) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 37.5%, #1E4A31 37.5%, #1E4A31 70%, #5A4A18 70%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.4) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 40%, #1E4A31 40%, #1E4A31 70%, #5A4A18 70%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.425) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 42.5%, #1E4A31 42.5%, #1E4A31 70%, #5A4A18 70%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.45) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 45%, #1E4A31 45%, #1E4A31 70%, #5A4A18 70%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.475) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 47.5%, #1E4A31 47.5%, #1E4A31 70%, #5A4A18 70%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.5) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 50%, #1E4A31 50%, #1E4A31 70%, #5A4A18 70%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.525) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 52.5%, #1E4A31 52.5%, #1E4A31 70%, #5A4A18 70%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.55) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 55%, #1E4A31 55%, #1E4A31 70%, #5A4A18 70%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.575) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 57.5%, #1E4A31 57.5%, #1E4A31 70%, #5A4A18 70%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.6) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 60%, #1E4A31 60%, #1E4A31 70%, #5A4A18 70%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.625) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 62.5%, #1E4A31 62.5%, #1E4A31 70%, #5A4A18 70%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.65) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 65%, #1E4A31 65%, #1E4A31 70%, #5A4A18 70%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.675) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 67.5%, #1E4A31 67.5%, #1E4A31 70%, #5A4A18 70%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.7) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 70%, #5A4A18 70%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.725) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 70%, #F5A623 70%, #F5A623 72.5%, #5A4A18 72.5%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.75) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 70%, #F5A623 70%, #F5A623 75%, #5A4A18 75%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.775) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 70%, #F5A623 70%, #F5A623 77.5%, #5A4A18 77.5%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.8) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 70%, #F5A623 70%, #F5A623 80%, #5A4A18 80%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.825) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 70%, #F5A623 70%, #F5A623 82.5%, #5A4A18 82.5%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.85) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 70%, #F5A623 70%, #F5A623 85%, #5A4A18 85%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.875) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 70%, #F5A623 70%, #F5A623 87.5%, #5A4A18 87.5%, #5A4A18 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.9) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 70%, #F5A623 70%, #F5A623 90%, #5C1F25 90%, #5C1F25 100%); }
+.meter-hf:value(0.925) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 70%, #F5A623 70%, #F5A623 90%, #D92D3A 90%, #D92D3A 92.5%, #5C1F25 92.5%, #5C1F25 100%); }
+.meter-hf:value(0.95) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 70%, #F5A623 70%, #F5A623 90%, #D92D3A 90%, #D92D3A 95%, #5C1F25 95%, #5C1F25 100%); }
+.meter-hf:value(0.975) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 70%, #F5A623 70%, #F5A623 90%, #D92D3A 90%, #D92D3A 97.5%, #5C1F25 97.5%, #5C1F25 100%); }
+.meter-hf:value(1) { background-image: linear-gradient(to right, #2ECC71 0%, #2ECC71 70%, #F5A623 70%, #F5A623 90%, #D92D3A 90%, #D92D3A 100%); }
